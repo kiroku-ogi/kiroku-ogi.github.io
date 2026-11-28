@@ -1,0 +1,21 @@
+---
+interface Props { links: { url: string; title: string }[] }
+const { links } = Astro.props;
+const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+---
+{links.length > 0 && (
+  <section class="refs" aria-labelledby="refs-h">
+    <h2 class="rel-title" id="refs-h">参考リンク</h2>
+    <ul class="ref-list">
+      {links.map((l) => (
+        <li>
+          <a href={l.url} target="_blank" rel="noopener noreferrer">
+            <span class="t">{l.title || host(l.url) || l.url}</span>
+            <span class="h num">{host(l.url)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1"/></svg></span>
+            <span class="sr-only">（新しいタブで開く）</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

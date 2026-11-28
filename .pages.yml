@@ -22,6 +22,13 @@ content:
       - { name: title, label: タイトル（短いつぶやきなら空欄でよい）, type: string }
       - { name: date, label: 日付, type: date, required: true }
       - { name: tags, label: テーマ（タグ）, type: string, list: true }
+      - name: links
+        label: 参考リンク
+        type: object
+        list: true
+        fields:
+          - { name: title, label: 表示名（空欄ならドメイン名を表示）, type: string }
+          - { name: url, label: URL（https:// から）, type: string }
       - { name: featured, label: トップに固定する, type: boolean, default: false }
       - { name: draft, label: 下書き（公開しない）, type: boolean, default: false }
       - { name: body, label: 本文, type: rich-text }
@@ -46,6 +53,13 @@ content:
       - { name: translation, label: 原文（任意）, type: string }
       - { name: date, label: 日付, type: date, required: true }
       - { name: tags, label: テーマ（タグ）, type: string, list: true }
+      - name: links
+        label: 参考リンク
+        type: object
+        list: true
+        fields:
+          - { name: title, label: 表示名（空欄ならドメイン名を表示）, type: string }
+          - { name: url, label: URL（https:// から）, type: string }
       - { name: featured, label: トップに固定する, type: boolean, default: false }
       - { name: draft, label: 下書き（公開しない）, type: boolean, default: false }
       - { name: body, label: わたしのメモ（自分の感想・コメント）, type: rich-text }
@@ -69,9 +83,26 @@ content:
       - { name: origin, label: 出どころ（任意）, type: string }
       - { name: date, label: 日付, type: date, required: true }
       - { name: tags, label: テーマ（タグ）, type: string, list: true }
+      - name: links
+        label: 参考リンク
+        type: object
+        list: true
+        fields:
+          - { name: title, label: 表示名（空欄ならドメイン名を表示）, type: string }
+          - { name: url, label: URL（https:// から）, type: string }
       - { name: featured, label: トップに固定する, type: boolean, default: false }
       - { name: draft, label: 下書き（公開しない）, type: boolean, default: false }
       - { name: body, label: 本文, type: rich-text }
+
+  - name: memo
+    label: めも
+    type: file
+    path: src/content/pages/memo.md
+    fields:
+      - { name: title, label: ページ名, type: string }
+      - { name: lead, label: ひとこと, type: string }
+      - { name: hidden, label: 公開しない（ナビからも消える）, type: boolean, default: false }
+      - { name: body, label: 本文（見出し・箇条書き・リンクが使える）, type: rich-text }
 
   - name: profile
     label: プロフィール

@@ -3,6 +3,15 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const tags = z.array(z.string()).nullish().transform((v) => (v ?? []).filter(Boolean));
+// 参考リンク：表示名とURLの組。URLが空のものは捨てる
+const links = z
+  .array(z.object({ title: z.string().nullish(), url: z.string().nullish() }).nullish())
+  .nullish()
+  .transform((v) =>
+    (v ?? [])
+      .filter((l): l is { title?: string | null; url?: string | null } => !!l && !!l.url && /^https?:\/\//.test(l.url.trim()))
+      .map((l) => ({ url: l.url!.trim(), title: (l.title ?? '').trim() })),
+  );
 const flag = z.boolean().nullish().transform((v) => v ?? false);
 
 // かんがえる：タイトルは任意（短いつぶやきはタイトルなしでよい）
@@ -12,6 +21,7 @@ const kangaeru = defineCollection({
     title: z.string().nullish(),
     date: z.coerce.date(),
     tags,
+    links,
     featured: flag,
     draft: flag,
     sample: flag,
@@ -29,6 +39,7 @@ const kotoba = defineCollection({
     translation: z.string().nullish(),
     date: z.coerce.date(),
     tags,
+    links,
     featured: flag,
     draft: flag,
     sample: flag,
@@ -45,6 +56,7 @@ const shiten = defineCollection({
     origin: z.string().nullish(),
     date: z.coerce.date(),
     tags,
+    links,
     featured: flag,
     draft: flag,
     sample: flag,
@@ -54,8 +66,9 @@ const shiten = defineCollection({
 const pages = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
   schema: z.object({
-    title: z.string(),
+    title: z.string().nullish(),
     lead: z.string().nullish(),
+    hidden: flag,
   }),
 });
 

@@ -560,3 +560,24 @@ mark { background: none; color: #fff; border-bottom: 1px solid var(--shu); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   @view-transition { navigation: none; }
 }
+
+/* ———————————— 参考リンク ———————————— */
+
+.refs { margin-bottom: 56px; }
+.ref-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.ref-list li { border-bottom: 1px solid var(--line); }
+.ref-list a { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding: 15px 0 16px; min-height: 44px; }
+.ref-list .t { font-size: 15.5px; line-height: 1.75; letter-spacing: 0.04em; color: var(--ink-2); transition: color .3s; }
+.ref-list .h { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--mute); max-width: 45%; overflow: hidden; text-overflow: ellipsis; }
+.ref-list .h svg { width: 10px; height: 10px; flex: none; }
+.ref-list a:hover .t { color: #fff; }
+@media (max-width: 560px) { .ref-list a { flex-direction: column; gap: 2px; } .ref-list .h { max-width: 100%; } }
+
+/* ———————————— めも ———————————— */
+
+.memo-wrap { display: grid; grid-template-columns: 9em minmax(0, var(--read)); gap: 0 clamp(24px, 4vw, 56px); }
+.memo-wrap .prose { grid-column: 2; text-align: left; font-size: 16.5px; line-height: 2; }
+.memo-wrap .prose h2, .memo-wrap .prose h3 { margin-top: 2.2em; }
+.memo-wrap .prose ul ul, .memo-wrap .prose ol ol { margin: 0.2em 0 0.4em; }
+.memo-wrap .prose a { word-break: break-all; }
+@media (max-width: 900px) { .memo-wrap { grid-template-columns: minmax(0, 1fr); } .memo-wrap .prose { grid-column: 1; } }

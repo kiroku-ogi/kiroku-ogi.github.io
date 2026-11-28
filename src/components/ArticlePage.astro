@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import TagList from './TagList.astro';
+import LinkList from './LinkList.astro';
 import { getAllPosts, getPosts, related, CATS, fmtDate, isoDate, tagUrl, u, clip, type Post } from '../lib/posts';
 
 interface Props { post: Post }
@@ -66,6 +67,7 @@ const label = (p: Post) => (p.cat === 'kotoba' ? `「${clip(p.title, 30)}」` : 
       </div>
 
       <footer class="a-foot">
+        <LinkList links={d.links ?? []} />
         {rel.length > 0 && (
           <section>
             <h2 class="rel-title">あわせて読む</h2>

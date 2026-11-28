@@ -1,0 +1,23 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+// 「公開しない」にしている間は、ページそのものを作らない
+export async function getStaticPaths() {
+  const entry = await getEntry('pages', 'memo');
+  return entry && !entry.data.hidden ? [{ params: { p: undefined } }] : [];
+}
+const entry = (await getEntry('pages', 'memo'))!;
+const { Content } = await render(entry);
+const title = entry.data.title || 'めも';
+---
+<Base title={title} description={entry.data.lead ?? '雑多なメモ。'} current="memo">
+  <header class="page-head wrap">
+    <h1 class="page-title rise">{title}</h1>
+    {entry.data.lead && <p class="page-lead rise rise-2">{entry.data.lead}</p>}
+  </header>
+  <div class="wrap memo-wrap">
+    <div class="profile-mark"><span class="seal" aria-hidden="true">記</span></div>
+    <div class="prose rise rise-3"><Content /></div>
+  </div>
+</Base>
