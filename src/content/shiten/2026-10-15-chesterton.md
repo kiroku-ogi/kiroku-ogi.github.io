@@ -3,7 +3,7 @@ title: チェスタトンの柵
 reading: Chesterton's fence
 summary: 理由の分からない柵を見つけても、その理由が分かるまでは取り壊さない。
 origin: 作家G・K・チェスタトンが著書『The Thing』（1929年）で述べたたとえ話
-date: 2026-10-15
+date: 2026-11-28
 tags:
   - 判断
   - 仕事
