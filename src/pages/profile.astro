@@ -1,0 +1,16 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+const entry = await getEntry('pages', 'profile');
+const { Content } = await render(entry!);
+---
+<Base title={entry!.data.title} description={entry!.data.lead ?? undefined} current="profile">
+  <header class="page-head wrap">
+    <h1 class="page-title rise">{entry!.data.title}</h1>
+    {entry!.data.lead && <p class="page-lead rise rise-2">{entry!.data.lead}</p>}
+  </header>
+  <div class="wrap profile">
+    <div class="profile-mark"><span class="seal" aria-hidden="true">記</span></div>
+    <div class="prose rise rise-3"><Content /></div>
+  </div>
+</Base>

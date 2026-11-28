@@ -1,0 +1,11 @@
+---
+import { tagUrl } from '../lib/posts';
+interface Props { tags: string[]; sample?: boolean }
+const { tags, sample = false } = Astro.props;
+---
+{(tags.length > 0 || sample) && (
+  <ul class="a-tags rise rise-2" aria-label="テーマ">
+    {tags.map((t) => <li><a class="tag" href={tagUrl(t)}>{t}</a></li>)}
+    {sample && <li><span class="sample-note">サンプル記事</span></li>}
+  </ul>
+)}

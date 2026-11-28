@@ -1,0 +1,97 @@
+# Pages CMS（https://pagescms.org）の設定。
+# ブラウザ上の管理画面から、記事の追加・編集・削除ができる。
+
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: kangaeru
+    label: かんがえる
+    type: collection
+    path: src/content/kangaeru
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
+    view:
+      fields: [title, date, tags]
+      primary: title
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: タイトル（短いつぶやきなら空欄でよい）, type: string }
+      - { name: date, label: 日付, type: date, required: true }
+      - { name: tags, label: テーマ（タグ）, type: string, list: true }
+      - { name: featured, label: トップに固定する, type: boolean, default: false }
+      - { name: draft, label: 下書き（公開しない）, type: boolean, default: false }
+      - { name: body, label: 本文, type: rich-text }
+
+  - name: kotoba
+    label: ことば
+    type: collection
+    path: src/content/kotoba
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
+    view:
+      fields: [quote, speaker, date]
+      primary: quote
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: quote, label: ことば（引用文）, type: text, required: true }
+      - { name: speaker, label: 発言者・著者, type: string }
+      - { name: source, label: 出典（書名・作品名・記事名。『』は不要）, type: string }
+      - { name: sourceDetail, label: 出典の補足（章・ページ・拙訳など）, type: string }
+      - { name: translation, label: 原文（任意）, type: string }
+      - { name: date, label: 日付, type: date, required: true }
+      - { name: tags, label: テーマ（タグ）, type: string, list: true }
+      - { name: featured, label: トップに固定する, type: boolean, default: false }
+      - { name: draft, label: 下書き（公開しない）, type: boolean, default: false }
+      - { name: body, label: わたしのメモ（自分の感想・コメント）, type: rich-text }
+
+  - name: shiten
+    label: してん
+    type: collection
+    path: src/content/shiten
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
+    view:
+      fields: [title, summary, date]
+      primary: title
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: 概念・考え方の名前, type: string, required: true }
+      - { name: reading, label: 英語名・読み（任意）, type: string }
+      - { name: summary, label: ひとことで言うと, type: text, required: true }
+      - { name: origin, label: 出どころ（任意）, type: string }
+      - { name: date, label: 日付, type: date, required: true }
+      - { name: tags, label: テーマ（タグ）, type: string, list: true }
+      - { name: featured, label: トップに固定する, type: boolean, default: false }
+      - { name: draft, label: 下書き（公開しない）, type: boolean, default: false }
+      - { name: body, label: 本文, type: rich-text }
+
+  - name: profile
+    label: プロフィール
+    type: file
+    path: src/content/pages/profile.md
+    fields:
+      - { name: title, label: ページ名, type: string }
+      - { name: lead, label: ひとこと, type: string }
+      - { name: body, label: 本文（〔 〕で囲んだ部分は未記入として薄く表示）, type: rich-text }
+
+  - name: site
+    label: サイト設定
+    type: file
+    path: src/data/site.json
+    format: json
+    fields:
+      - { name: title, label: サイト名, type: string }
+      - { name: titleReading, label: サイト名の読み, type: string }
+      - { name: tagline, label: キャッチコピー, type: string }
+      - { name: description, label: 検索結果に出る説明文, type: text }
+      - { name: intro, label: トップの紹介文（改行で段落を分ける）, type: text }
+      - { name: author, label: 著者名, type: string }
+      - { name: copyrightStart, label: 開始年, type: number }

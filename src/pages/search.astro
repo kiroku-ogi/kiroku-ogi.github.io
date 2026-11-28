@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import { CATS, CAT_ORDER, u } from '../lib/posts';
+---
+<Base title="さがす" description="ことばで記録をさがす。" current="search">
+  <header class="page-head wrap">
+    <h1 class="page-title rise">さがす</h1>
+    <p class="page-lead rise rise-2">タイトル、本文、発言者、出典、テーマから探せます。スペースで区切ると、すべてを含む記録にしぼります。</p>
+  </header>
+  <div class="wrap">
+    <form class="searchbox" role="search" data-form>
+      <label class="sr-only" for="q">検索語</label>
+      <input id="q" name="q" type="search" placeholder="たとえば「余白」「習慣」" autocomplete="off" enterkeyhint="search" />
+    </form>
+    <div class="filters search-cats" role="group" aria-label="棚で絞り込む" data-cats>
+      <button class="chip" type="button" aria-pressed="true" data-c="">すべての棚</button>
+      {CAT_ORDER.map((c) => <button class="chip" type="button" aria-pressed="false" data-c={c}>{CATS[c].name}</button>)}
+    </div>
+    <p class="label search-status" aria-live="polite" data-status></p>
+    <ol class="rows" data-results style="border-top:1px solid var(--line-2)"></ol>
+  </div>
+
+  <script define:vars={{ src: u('/search.json') }}>
+    {
+      const input = document.getElementById('q');
+      const out = document.querySelector('[data-results]');
+      const status = document.querySelector('[data-status]');
+      const chips = [...document.querySelectorAll('[data-cats] button')];
+      let data = [];
+      let cat = '';
+      const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+      const norm = (s) => String(s ?? '').normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+      const hl = (s, terms) => {
+        let h = esc(s);
+        for (const t of terms) {
+          if (!t) continue;
+          const re = new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+          h = h.replace(re, (m) => `<mark>${m}</mark>`);
+        }
+        return h;
+      };
+      const run = () => {
+        const raw = input.value.trim();
+        const terms = raw.split(/[\s　]+/).filter(Boolean);
+        const nterms = terms.map(norm);
+        let list = data.filter((d) => !cat || d.c === cat);
+        if (nterms.length) list = list.filter((d) => nterms.every((t) => d._n.includes(t)));
+        if (!raw && !cat) { out.innerHTML = ''; status.textContent = `${data.length} 件の記録があります。`; return; }
+        status.textContent = list.length ? `${list.length} 件見つかりました。` : '見つかりませんでした。別のことばでお試しください。';
+        out.innerHTML = list.slice(0, 80).map((d) => `
+          <li><a class="row" href="${esc(d.u)}">
+            <span class="dt num">${esc(d.d.slice(2))}</span>
+            <span><span class="t">${hl(d.t, terms)}</span>
+            ${d.s ? `<span class="e">${hl(d.s, terms)}</span>` : ''}
+            <span class="meta"><span class="label">${esc(d.cn)}</span>${d.g.map((g) => `<span class="tag">${esc(g)}</span>`).join('')}</span></span>
+          </a></li>`).join('');
+        try { const url = new URL(location.href); raw ? url.searchParams.set('q', raw) : url.searchParams.delete('q'); history.replaceState(null, '', url); } catch (e) {}
+      };
+      chips.forEach((c) => c.addEventListener('click', () => {
+        cat = c.dataset.c; chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c))); run();
+      }));
+      document.querySelector('[data-form]').addEventListener('submit', (e) => { e.preventDefault(); run(); });
+      input.addEventListener('input', run);
+      try { const q = new URLSearchParams(location.search).get('q'); if (q) input.value = q; } catch (e) {}
+      fetch(src).then((r) => r.json()).then((j) => {
+        data = j.map((d) => ({ ...d, _n: norm(d.x + ' ' + d.t) }));
+        run();
+      }).catch(() => { status.textContent = '検索データを読み込めませんでした。'; });
+      input.focus({ preventScroll: true });
+    }
+  </script>
+</Base>

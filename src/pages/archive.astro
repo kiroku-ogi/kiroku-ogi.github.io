@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Row from '../components/Row.astro';
+import { getAllPosts, groupByYear } from '../lib/posts';
+const all = await getAllPosts();
+const years = groupByYear(all);
+---
+<Base title="すべての記録" description="これまでに書きとめたすべての記録を、日付の新しい順に。" current="archive">
+  <header class="page-head wrap">
+    <h1 class="page-title rise">すべての記録</h1>
+    <p class="page-lead rise rise-2">三つの棚をまたいで、書きとめた順に並べています。<span class="num">{all.length}</span> 件。</p>
+  </header>
+  <div class="wrap">
+    {years.map(([y, list]) => (
+      <section class="year">
+        <h2 class="year-n num">{y}</h2>
+        <ol class="rows">{list.map((p) => <li><Row post={p} showCat /></li>)}</ol>
+      </section>
+    ))}
+  </div>
+</Base>

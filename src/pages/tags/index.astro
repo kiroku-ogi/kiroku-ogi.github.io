@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getAllPosts, tagCounts, tagUrl } from '../../lib/posts';
+const tags = tagCounts(await getAllPosts());
+---
+<Base title="テーマ" description="記録をテーマごとにたどる。" current="tags">
+  <header class="page-head wrap">
+    <h1 class="page-title rise">テーマ</h1>
+    <p class="page-lead rise rise-2">棚をまたいで、同じ主題を持つ記録をたどれます。</p>
+  </header>
+  <div class="wrap">
+    <ul class="tagcloud">
+      {tags.map(([t, n]) => <li><a class="chip" href={tagUrl(t)}>{t}<span class="cnt">{n}</span></a></li>)}
+    </ul>
+  </div>
+</Base>

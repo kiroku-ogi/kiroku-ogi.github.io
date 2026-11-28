@@ -1,0 +1,87 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import TagList from './TagList.astro';
+import { getAllPosts, getPosts, related, CATS, fmtDate, isoDate, tagUrl, u, clip, type Post } from '../lib/posts';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const { Content } = await render(post.entry as any);
+const d: any = post.entry.data;
+const meta = CATS[post.cat];
+
+const siblings = await getPosts(post.cat);
+const idx = siblings.findIndex((p) => p.id === post.id);
+const newer = idx > 0 ? siblings[idx - 1] : undefined;
+const older = idx < siblings.length - 1 ? siblings[idx + 1] : undefined;
+const rel = related(post, await getAllPosts());
+
+const pageTitle = post.cat === 'kotoba' ? `「${clip(d.quote, 28)}」` : post.title;
+const desc = post.cat === 'shiten' ? d.summary : clip(post.plain || post.title, 110);
+
+const label = (p: Post) => (p.cat === 'kotoba' ? `「${clip(p.title, 30)}」` : p.title);
+---
+<Base title={pageTitle} description={desc} current={post.cat} type="article">
+  <article class="article wrap">
+    <div class="a-grid">
+      <aside class="a-side rise">
+        <a class="cat" href={u(`/${post.cat}/`)}><span class="seal" aria-hidden="true">{meta.mark}</span>{meta.name}</a>
+        <time class="when num" datetime={isoDate(post.date)}>{fmtDate(post.date)}</time>
+      </aside>
+
+      <div class="a-main">
+        {post.cat === 'kotoba' ? (
+          <>
+            <figure class="k-quote rise rise-2">
+              <blockquote>
+                {d.quote.split(/\n+/).map((line: string) => <p>{line}</p>)}
+              </blockquote>
+              <figcaption>
+                {d.speaker && <span class="who">{d.speaker}</span>}
+                {d.source && <span class="src">　『{d.source}』</span>}
+                {d.sourceDetail && <span class="src">　{d.sourceDetail}</span>}
+              </figcaption>
+              {d.translation && <p class="tr" lang="">{d.translation}</p>}
+            </figure>
+            <TagList tags={post.tags} sample={post.sample} />
+            {post.plain && <h2 class="mine-head" style="margin-top:48px">わたしのメモ</h2>}
+          </>
+        ) : (
+          <header class="rise rise-2">
+            {post.cat === 'shiten' && d.reading && <p class="a-sub">{d.reading}</p>}
+            {post.hasTitle && <h1 class="a-title">{post.title}</h1>}
+            {!post.hasTitle && <h1 class="sr-only">{post.title}</h1>}
+            {post.cat === 'shiten' && <p class="a-summary">{d.summary}</p>}
+            {post.cat === 'shiten' && d.origin && <p class="label" style="margin:12px 0 0">出どころ：{d.origin}</p>}
+          </header>
+        )}
+
+        {post.cat !== 'kotoba' && <TagList tags={post.tags} sample={post.sample} />}
+
+        {post.cat === 'kangaeru' && <hr class="a-rule" />}
+
+        <div class="prose rise rise-3" style={post.cat === 'kotoba' ? '' : ''}>
+          <Content />
+        </div>
+      </div>
+
+      <footer class="a-foot">
+        {rel.length > 0 && (
+          <section>
+            <h2 class="rel-title">あわせて読む</h2>
+            <ul class="rel">
+              {rel.map((p) => (
+                <li><a href={p.url}><span class="c">{CATS[p.cat].name}</span><span class="t">{label(p)}</span></a></li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <nav class="pager" aria-label="前後の記事">
+          <div>{older && <a href={older.url}><span class="l">ひとつ前</span><span class="t">{label(older)}</span></a>}</div>
+          <div class="next">{newer && <a href={newer.url}><span class="l">ひとつ後</span><span class="t">{label(newer)}</span></a>}</div>
+        </nav>
+        <p style="margin-top:28px"><a class="more" href={u(`/${post.cat}/`)}>{meta.name}の一覧へ</a></p>
+      </footer>
+    </div>
+  </article>
+</Base>

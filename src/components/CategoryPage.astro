@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import Row from './Row.astro';
+import { getPosts, groupByYear, tagCounts, CATS, fmtDate, isoDate, clip, type Cat } from '../lib/posts';
+
+interface Props { cat: Cat }
+const { cat } = Astro.props;
+const meta = CATS[cat];
+const posts = await getPosts(cat);
+const tags = tagCounts(posts);
+const years = groupByYear(posts);
+---
+<Base title={meta.name} description={meta.long} current={cat}>
+  <header class="cat-head">
+    <span class="cat-ghost" aria-hidden="true">{meta.mark}</span>
+    <div class="wrap">
+      <div class="rise">
+        <h1 class="cat-title">{meta.name}</h1>
+        <p class="cat-count label"><span class="num">{posts.length}</span> 件の記録</p>
+      </div>
+      <p class="cat-lead rise rise-2">{meta.long}</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    {tags.length > 0 && (
+      <div class="filters" role="group" aria-label="テーマで絞り込む" data-filter>
+        <button class="chip" type="button" aria-pressed="true" data-tag="">すべて</button>
+        {tags.map(([t, n]) => (
+          <button class="chip" type="button" aria-pressed="false" data-tag={t}>{t}<span class="cnt">{n}</span></button>
+        ))}
+      </div>
+    )}
+
+    {posts.length === 0 && <p class="empty">まだ記録はありません。</p>}
+
+    {cat === 'kangaeru' && years.map(([y, list]) => (
+      <section class="year" data-group>
+        <h2 class="year-n num">{y}</h2>
+        <ol class="rows">
+          {list.map((p) => <li data-tags={JSON.stringify(p.tags)}><Row post={p} /></li>)}
+        </ol>
+      </section>
+    ))}
+
+    {cat === 'kotoba' && (
+      <ul class="quotes">
+        {posts.map((p) => {
+          const d: any = p.entry.data;
+          return (
+            <li data-tags={JSON.stringify(p.tags)}>
+              <a class="qcard" href={p.url}>
+                <p class="q">{d.quote}</p>
+                <p class="by">{d.speaker}{d.source && `『${d.source}』`}</p>
+                {p.plain && <p class="note">{clip(p.plain, 64)}</p>}
+                {p.sample && <span class="sample-note">サンプル</span>}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    )}
+
+    {cat === 'shiten' && (
+      <ul class="terms">
+        {posts.map((p) => {
+          const d: any = p.entry.data;
+          return (
+            <li data-tags={JSON.stringify(p.tags)}>
+              <a class="term" href={p.url}>
+                <span class="r">{d.reading ?? ' '}</span>
+                <h2 class="t">{p.featured && <span class="pin-mark" aria-label="注目">●</span>}{d.title}</h2>
+                <p class="s">{d.summary}</p>
+                <span class="meta">
+                  <span class="label">{p.tags.join('・')}</span>
+                  <time class="label num" datetime={isoDate(p.date)}>{fmtDate(p.date)}</time>
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    )}
+  </div>
+
+  <script>
+    {
+      const box = document.querySelector('[data-filter]');
+      if (box) {
+        const chips = [...box.querySelectorAll('button')];
+        const items = [...document.querySelectorAll('[data-tags]')];
+        const groups = [...document.querySelectorAll('[data-group]')];
+        const apply = (tag) => {
+          chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.tag === tag)));
+          items.forEach((li) => {
+            const ok = !tag || JSON.parse(li.dataset.tags || '[]').includes(tag);
+            li.hidden = !ok;
+          });
+          groups.forEach((g) => { g.hidden = !g.querySelector('li:not([hidden])'); });
+        };
+        chips.forEach((c) => c.addEventListener('click', () => apply(c.dataset.tag)));
+      }
+    }
+  </script>
+</Base>

@@ -1,0 +1,88 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+import { u, CATS, CAT_ORDER, type Cat } from '../lib/posts';
+
+interface Props {
+  title?: string;
+  description?: string;
+  current?: Cat | 'profile' | 'search' | 'archive' | 'tags' | 'home';
+  type?: 'website' | 'article';
+}
+const { title, description = site.description, current, type = 'website' } = Astro.props;
+const fullTitle = title ? `${title}｜${site.title}` : `${site.title}｜${site.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const year = new Date().getFullYear();
+const years = site.copyrightStart && site.copyrightStart < year ? `${site.copyrightStart}–${year}` : `${year}`;
+const ogImage = new URL(u('/og.png'), Astro.site);
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#111110" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.title} />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={site.title} href={u('/rss.xml')} />
+    <link rel="sitemap" href={u('/sitemap-index.xml')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap"
+    />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">本文へ移動</a>
+    <header class="site-head">
+      <div class="wrap">
+        <a class="brand" href={u('/')} aria-label={`${site.title} トップページ`}>
+          <span class="brand-name">{site.title}</span>
+          <span class="brand-read">{site.titleReading}</span>
+        </a>
+        <nav class="nav" aria-label="メインナビゲーション">
+          {CAT_ORDER.map((c) => (
+            <a href={u(`/${c}/`)} aria-current={current === c ? 'page' : undefined}>{CATS[c].name}</a>
+          ))}
+          <a href={u('/profile/')} aria-current={current === 'profile' ? 'page' : undefined}>プロフィール</a>
+          <a class="search-link" href={u('/search/')} aria-current={current === 'search' ? 'page' : undefined}>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M10.8 10.8 15 15"/></svg>
+            さがす
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <div class="foot-brand">
+          <span class="seal" aria-hidden="true">記</span>
+          <p>{site.tagline}</p>
+        </div>
+        <nav class="foot-links" aria-label="補助ナビゲーション">
+          <a href={u('/archive/')}>すべての記録</a>
+          <a href={u('/tags/')}>テーマ</a>
+          <a href={u('/search/')}>さがす</a>
+          <a href={u('/rss.xml')}>RSS</a>
+        </nav>
+        <p class="copy">© {years} {site.title}</p>
+      </div>
+    </footer>
+  </body>
+</html>

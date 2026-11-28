@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/posts';
+---
+<Base title="ページが見つかりません">
+  <header class="page-head wrap">
+    <h1 class="page-title">余白のページ</h1>
+    <p class="page-lead">おさがしのページは見つかりませんでした。移動したか、まだ書かれていないのかもしれません。</p>
+    <p style="margin-top:28px"><a class="more" href={u('/')}>トップへもどる</a>　<a class="more" href={u('/search/')}>さがす</a></p>
+  </header>
+</Base>

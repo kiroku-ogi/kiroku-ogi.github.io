@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Row from '../../components/Row.astro';
+import { getAllPosts, tagCounts, tagUrl, u } from '../../lib/posts';
+export async function getStaticPaths() {
+  const all = await getAllPosts();
+  return tagCounts(all).map(([tag]) => ({ params: { tag }, props: { tag, list: all.filter((p) => p.tags.includes(tag)) } }));
+}
+const { tag, list } = Astro.props;
+const others = tagCounts(await getAllPosts()).filter(([t]) => t !== tag).slice(0, 16);
+---
+<Base title={`テーマ：${tag}`} description={`「${tag}」に関する記録の一覧。`} current="tags">
+  <header class="page-head wrap">
+    <p class="label rise"><a href={u('/tags/')}>テーマ</a></p>
+    <h1 class="page-title rise"># {tag}</h1>
+    <p class="page-lead rise rise-2"><span class="num">{list.length}</span> 件の記録</p>
+  </header>
+  <div class="wrap">
+    <ol class="rows" style="border-top:1px solid var(--line-2)">{list.map((p) => <li><Row post={p} showCat fullDate /></li>)}</ol>
+    {others.length > 0 && (
+      <div style="margin-top:72px">
+        <h2 class="rel-title" style="margin-bottom:16px">ほかのテーマ</h2>
+        <ul class="tagcloud">{others.map(([t, n]) => <li><a class="chip" href={tagUrl(t)}>{t}<span class="cnt">{n}</span></a></li>)}</ul>
+      </div>
+    )}
+  </div>
+</Base>
