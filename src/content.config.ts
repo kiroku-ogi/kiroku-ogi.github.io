@@ -14,7 +14,7 @@ const links = z
   );
 const flag = z.boolean().nullish().transform((v) => v ?? false);
 
-// かんがえる：タイトルは任意（短いつぶやきはタイトルなしでよい）
+// かんがえ：タイトルは任意（短いつぶやきはタイトルなしでよい）
 const kangaeru = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/kangaeru' }),
   schema: z.object({

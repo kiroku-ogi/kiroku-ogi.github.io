@@ -383,7 +383,7 @@ a:hover .u-link,
   .year-n { position: static; font-size: 28px; padding-top: 18px; }
 }
 
-/* 行形式（かんがえる・アーカイブ） */
+/* 行形式（かんがえ・アーカイブ） */
 .rows { list-style: none; margin: 0; padding: 0; }
 .rows > li + li { border-top: 1px solid var(--line); }
 .row { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); gap: 20px; padding: 22px 0 24px; }

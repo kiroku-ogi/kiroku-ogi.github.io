@@ -4,7 +4,7 @@ export type Cat = 'kangaeru' | 'kotoba' | 'shiten';
 
 export const CATS: Record<Cat, { name: string; mark: string; desc: string; long: string }> = {
   kangaeru: {
-    name: 'かんがえる',
+    name: 'かんがえ',
     mark: '考',
     desc: '日々の思考、気づき、ふとした疑問。',
     long: '日々の暮らしや仕事のなかで考えたこと、気づいたこと、まだ答えの出ない疑問。完成した文章も、書きかけの断片も、同じ棚に並べていきます。',
