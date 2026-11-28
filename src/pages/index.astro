@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import site from '../data/site.json';
+import site from '../lib/site';
 import { getPosts, getAllPosts, CATS, CAT_ORDER, fmtDate, fmtMonthDay, isoDate, u, clip } from '../lib/posts';
 
 const byCat = Object.fromEntries(await Promise.all(CAT_ORDER.map(async (c) => [c, await getPosts(c)])));
@@ -41,11 +41,13 @@ const paras = site.intro.split(/\n+/).filter(Boolean);
 
       <div class="door-tate rise">
         <h1 class="door-title" id="door-title">{site.title}</h1>
-        <span class="door-read">{site.titleReading}</span>
-        <p class="door-tag">{site.tagline}</p>
-        <div class="door-intro">
-          {paras.map((p) => <p>{p}</p>)}
-        </div>
+        {site.titleReading && <span class="door-read">{site.titleReading}</span>}
+        {site.tagline && <p class="door-tag">{site.tagline}</p>}
+        {paras.length > 0 && (
+          <div class="door-intro">
+            {paras.map((p) => <p>{p}</p>)}
+          </div>
+        )}
         <span class="seal" aria-hidden="true">記</span>
       </div>
     </div>

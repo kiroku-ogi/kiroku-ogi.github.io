@@ -17,7 +17,7 @@ const older = idx < siblings.length - 1 ? siblings[idx + 1] : undefined;
 const rel = related(post, await getAllPosts());
 
 const pageTitle = post.cat === 'kotoba' ? `「${clip(d.quote, 28)}」` : post.title;
-const desc = post.cat === 'shiten' ? d.summary : clip(post.plain || post.title, 110);
+const desc = post.cat === 'shiten' && d.summary ? d.summary : clip(post.plain || post.title, 110);
 
 const label = (p: Post) => (p.cat === 'kotoba' ? `「${clip(p.title, 30)}」` : p.title);
 ---
@@ -51,7 +51,7 @@ const label = (p: Post) => (p.cat === 'kotoba' ? `「${clip(p.title, 30)}」` : 
             {post.cat === 'shiten' && d.reading && <p class="a-sub">{d.reading}</p>}
             {post.hasTitle && <h1 class="a-title">{post.title}</h1>}
             {!post.hasTitle && <h1 class="sr-only">{post.title}</h1>}
-            {post.cat === 'shiten' && <p class="a-summary">{d.summary}</p>}
+            {post.cat === 'shiten' && d.summary && <p class="a-summary">{d.summary}</p>}
             {post.cat === 'shiten' && d.origin && <p class="label" style="margin:12px 0 0">出どころ：{d.origin}</p>}
           </header>
         )}

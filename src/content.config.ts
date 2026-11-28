@@ -35,13 +35,13 @@ const kotoba = defineCollection({
   }),
 });
 
-// してん：概念・考え方。ひとことで言うと（summary）を必須に
+// してん：概念・考え方。ひとことで言うと（summary）。空欄でもビルドは止めない
 const shiten = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/shiten' }),
   schema: z.object({
     title: z.string(),
     reading: z.string().nullish(),
-    summary: z.string(),
+    summary: z.string().nullish().transform((v) => v ?? ""),
     origin: z.string().nullish(),
     date: z.coerce.date(),
     tags,

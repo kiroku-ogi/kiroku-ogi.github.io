@@ -1,5 +1,5 @@
 import rss from '@astrojs/rss';
-import site from '../data/site.json';
+import site from '../lib/site';
 import { getAllPosts, CATS } from '../lib/posts';
 export async function GET(context: any) {
   const all = await getAllPosts();

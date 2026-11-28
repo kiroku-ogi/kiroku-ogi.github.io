@@ -70,7 +70,7 @@ const years = groupByYear(posts);
               <a class="term" href={p.url}>
                 <span class="r">{d.reading ?? ' '}</span>
                 <h2 class="t">{p.featured && <span class="pin-mark" aria-label="注目">●</span>}{d.title}</h2>
-                <p class="s">{d.summary}</p>
+                <p class="s">{d.summary || p.excerpt}</p>
                 <span class="meta">
                   <span class="label">{p.tags.join('・')}</span>
                   <time class="label num" datetime={isoDate(p.date)}>{fmtDate(p.date)}</time>

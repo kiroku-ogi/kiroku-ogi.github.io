@@ -82,7 +82,7 @@ function toPost(cat: Cat, e: any): Post {
     tags: d.tags ?? [],
     featured: d.featured,
     sample: d.sample,
-    excerpt: clip(cat === 'shiten' ? d.summary : plain, 96),
+    excerpt: clip(cat === 'shiten' && d.summary ? d.summary : plain, 96),
     plain,
     entry: e,
   };

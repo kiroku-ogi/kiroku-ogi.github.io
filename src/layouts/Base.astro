@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import site from '../data/site.json';
+import site from '../lib/site';
 import { u, CATS, CAT_ORDER, type Cat } from '../lib/posts';
 
 interface Props {
@@ -10,7 +10,7 @@ interface Props {
   type?: 'website' | 'article';
 }
 const { title, description = site.description, current, type = 'website' } = Astro.props;
-const fullTitle = title ? `${title}｜${site.title}` : `${site.title}｜${site.tagline}`;
+const fullTitle = title ? `${title}｜${site.title}` : (site.tagline ? `${site.title}｜${site.tagline}` : site.title);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const year = new Date().getFullYear();
 const years = site.copyrightStart && site.copyrightStart < year ? `${site.copyrightStart}–${year}` : `${year}`;
@@ -50,7 +50,7 @@ const ogImage = new URL(u('/og.png'), Astro.site);
       <div class="wrap">
         <a class="brand" href={u('/')} aria-label={`${site.title} トップページ`}>
           <span class="brand-name">{site.title}</span>
-          <span class="brand-read">{site.titleReading}</span>
+          {site.titleReading && <span class="brand-read">{site.titleReading}</span>}
         </a>
         <nav class="nav" aria-label="メインナビゲーション">
           {CAT_ORDER.map((c) => (
@@ -73,7 +73,7 @@ const ogImage = new URL(u('/og.png'), Astro.site);
       <div class="wrap">
         <div class="foot-brand">
           <span class="seal" aria-hidden="true">記</span>
-          <p>{site.tagline}</p>
+          {site.tagline && <p>{site.tagline}</p>}
         </div>
         <nav class="foot-links" aria-label="補助ナビゲーション">
           <a href={u('/archive/')}>すべての記録</a>
