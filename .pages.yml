@@ -7,7 +7,7 @@ media:
 
 content:
   - name: kangaeru
-    label: かんがえる
+    label: かんがえ
     type: collection
     path: src/content/kangaeru
     filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
