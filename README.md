@@ -3,7 +3,7 @@
 日々の思考（かんがえ）、心に残った言葉（ことば）、覚えておきたい概念（してん）を蓄積する個人サイト。
 
 - 仕組み：Astro（静的サイト）＋ Markdown ファイルで記事を管理
-- 公開：GitHub Pages（無料）
+- 公開：GitHub Pages（無料） https://kiroku-ogi.github.io/
 - 管理画面：Pages CMS（無料・ブラウザだけで記事を追加/編集/削除）
 
 ---
@@ -35,6 +35,7 @@ https://github.com で無料アカウントを作成。
 リポジトリの「Settings」→「Pages」→ Source を **GitHub Actions** にする。
 数分後、「Actions」タブで処理が緑色になれば公開完了。URL は
 `https://<ユーザー名>.github.io/kiroku/`
+（現在の公開先：組織 `kiroku-ogi` のリポジトリ `kiroku-ogi.github.io` → **https://kiroku-ogi.github.io/** 。リポジトリ名を「組織名.github.io」にすると末尾のパスがなくなる）
 
 ### 4. 管理画面（Pages CMS）をつなぐ
 1. https://app.pagescms.org を開き、「Sign in with GitHub」。
