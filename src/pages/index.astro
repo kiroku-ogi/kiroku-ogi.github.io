@@ -103,7 +103,12 @@ const paras = site.intro.split(/\n+/).filter(Boolean);
     <section class="sec wrap" aria-label="注目の記録">
       <ul class="pins">
         {pins.map((p) => (
-          <li><a href={p.url}>{p.cat === 'kotoba' ? `「${p.title}」` : p.title}</a></li>
+          <li>
+            <a href={p.url}>
+              <span class="t">{p.cat === 'kotoba' ? `「${p.title}」` : p.title}</span>
+              {p.cat === 'kotoba' && (p.entry.data as any).speaker && <span class="by">{(p.entry.data as any).speaker}</span>}
+            </a>
+          </li>
         ))}
       </ul>
     </section>

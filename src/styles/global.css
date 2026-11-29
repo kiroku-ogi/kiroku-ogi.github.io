@@ -348,6 +348,9 @@ a:hover .u-link,
   text-wrap: pretty; transition: color .3s, padding .5s var(--ease);
 }
 .pins a:hover { color: #fff; padding-left: 10px; }
+.pins .t { display: block; }
+.pins .by { display: block; margin-top: 10px; font-size: 14.5px; font-weight: 400; letter-spacing: 0.1em; color: var(--mute); }
+.pins .by::before { content: '— '; color: var(--faint); }
 
 /* ———————————— カテゴリー一覧ページ ———————————— */
 
