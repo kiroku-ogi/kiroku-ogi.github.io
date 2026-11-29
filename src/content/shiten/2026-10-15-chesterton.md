@@ -6,7 +6,7 @@ origin: 作家G・K・チェスタトンが著書『The Thing』（1929年）で
 date: 2026-11-28
 tags:
   - 判断
-  - 仕事
+  - ビジネス
 featured: false
 draft: false
 ---
