@@ -340,13 +340,14 @@ a:hover .u-link,
 
 /* ———————————— ピン留め ———————————— */
 
-.pins { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
-.pins li { border-top: 1px solid var(--line); }
-.pins a { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 16px; padding: 22px 0 24px; }
-.pins .c { font-size: 13px; color: var(--mute); letter-spacing: 0.14em; padding-top: 4px; }
-.pins .t { display: block; font-size: 18px; line-height: 1.7; letter-spacing: 0.06em; }
-.pins .e { display: block; margin-top: 6px; font-size: 14px; color: var(--mute); line-height: 1.85; }
-@media (max-width: 760px) { .pins { grid-template-columns: minmax(0, 1fr); } }
+.pins { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.pins li { border-bottom: 1px solid var(--line); }
+.pins a {
+  display: block; padding: 26px 0 28px;
+  font-size: clamp(19px, 2vw, 23px); font-weight: 500; line-height: 1.8; letter-spacing: 0.1em;
+  text-wrap: pretty; transition: color .3s, padding .5s var(--ease);
+}
+.pins a:hover { color: #fff; padding-left: 10px; }
 
 /* ———————————— カテゴリー一覧ページ ———————————— */
 
