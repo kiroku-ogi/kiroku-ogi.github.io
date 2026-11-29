@@ -17,6 +17,11 @@ const site = {
   intro: str('intro'),
   author: str('author'),
   copyrightStart: num('copyrightStart', new Date().getFullYear()),
+  catText: {
+    kangaeru: { desc: str('kangaeruDesc'), long: str('kangaeruLong') },
+    kotoba: { desc: str('kotobaDesc'), long: str('kotobaLong') },
+    shiten: { desc: str('shitenDesc'), long: str('shitenLong') },
+  },
 };
 
 export default site;

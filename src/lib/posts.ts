@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import site from './site';
 
 export type Cat = 'kangaeru' | 'kotoba' | 'shiten';
 
@@ -22,6 +23,13 @@ export const CATS: Record<Cat, { name: string; mark: string; desc: string; long:
     long: '物事を捉えるための概念、考え方、思考の道具。あとから自分で読み返し、使えるように、自分のことばで整理しておくための棚です。',
   },
 };
+
+// 棚の説明文は CMS の「サイト設定」から上書きできる
+for (const c of Object.keys(CATS) as Cat[]) {
+  const t = site.catText[c];
+  if (t.desc) CATS[c].desc = t.desc;
+  if (t.long) CATS[c].long = t.long;
+}
 
 export const CAT_ORDER: Cat[] = ['kangaeru', 'kotoba', 'shiten'];
 

@@ -126,3 +126,9 @@ content:
       - { name: intro, label: トップの紹介文（改行で段落を分ける）, type: text }
       - { name: author, label: 著者名, type: string }
       - { name: copyrightStart, label: 開始年, type: number }
+      - { name: kangaeruDesc, label: かんがえ｜トップに出る一行説明, type: string }
+      - { name: kangaeruLong, label: かんがえ｜一覧ページの説明文, type: text }
+      - { name: kotobaDesc, label: ことば｜トップに出る一行説明, type: string }
+      - { name: kotobaLong, label: ことば｜一覧ページの説明文, type: text }
+      - { name: shitenDesc, label: してん｜トップに出る一行説明, type: string }
+      - { name: shitenLong, label: してん｜一覧ページの説明文, type: text }
