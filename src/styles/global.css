@@ -466,7 +466,9 @@ a.tag:hover { color: var(--ink); }
 .prose a { border-bottom: 1px solid var(--line-2); transition: border-color .3s, color .3s; }
 .prose a:hover { border-color: var(--ink); color: #fff; }
 .prose strong { font-weight: 600; color: #f3efe6; }
-.prose em { font-style: normal; text-emphasis: filled sesame var(--mute); -webkit-text-emphasis: filled sesame var(--mute); }
+/* 斜体：欧文は Cormorant Garamond の本物のイタリック、和文は明朝体をブラウザが斜めにする */
+.prose em, .prose i { font-family: var(--latin); font-style: italic; font-synthesis: style; letter-spacing: 0.02em; }
+.prose strong em, .prose em strong { font-weight: 600; }
 .prose blockquote { margin: 2em 0; padding: 0.2em 0 0.2em 1.6em; border-left: 1px solid var(--line-2); color: var(--ink-2); }
 .prose blockquote p:last-child { margin-bottom: 0; }
 .prose ul, .prose ol { margin: 0 0 1.6em; padding-left: 1.4em; text-align: left; }
