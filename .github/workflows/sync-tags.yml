@@ -1,0 +1,41 @@
+name: テーマ候補の更新
+
+# 記事が保存されるたびに、使われているテーマを集めて Pages CMS の候補一覧を更新する
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/content/**'
+      - 'scripts/sync-tags.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-tags
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/sync-tags.mjs
+      - name: 変更があれば保存
+        run: |
+          if git diff --quiet; then echo "変更なし"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "テーマ候補を更新"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1

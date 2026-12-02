@@ -87,7 +87,7 @@ function toPost(cat: Cat, e: any): Post {
     title,
     hasTitle,
     date: d.date,
-    tags: d.tags ?? [],
+    tags: [...new Set([...(d.tags ?? []), ...(d.newTags ?? [])])],
     featured: d.featured,
     sample: d.sample,
     excerpt: clip(cat === 'shiten' && d.summary ? d.summary : plain, 96),

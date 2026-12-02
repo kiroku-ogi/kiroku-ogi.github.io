@@ -12,16 +12,30 @@ content:
     path: src/content/kangaeru
     filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
     view:
-      fields: [title, date, tags]
+      fields: [ title, date, tags ]
       primary: title
-      sort: [date]
+      sort: [ date ]
       default:
         sort: date
         order: desc
     fields:
       - { name: title, label: タイトル（短いつぶやきなら空欄でよい）, type: string }
       - { name: date, label: 日付, type: date, required: true }
-      - { name: tags, label: テーマ（タグ）, type: string, list: true }
+      - name: tags
+        label: テーマ（これまでのテーマから選ぶ）
+        type: select
+        options:
+          multiple: true
+          values:
+            - 克己
+            - ビジネス
+            - 四書五経
+            - 組織行動論
+            - HRM
+            - 哲学
+            - 統計
+            - 判断
+      - { name: newTags, label: 新しいテーマ（候補にないものはここに書く。保存後、自動で上の候補に加わる）, type: string, list: true }
       - name: links
         label: 参考リンク
         type: object
@@ -39,9 +53,9 @@ content:
     path: src/content/kotoba
     filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
     view:
-      fields: [quote, speaker, date]
+      fields: [ quote, speaker, date ]
       primary: quote
-      sort: [date]
+      sort: [ date ]
       default:
         sort: date
         order: desc
@@ -52,7 +66,21 @@ content:
       - { name: sourceDetail, label: 出典の補足（章・ページ・拙訳など）, type: string }
       - { name: translation, label: 原文（任意）, type: string }
       - { name: date, label: 日付, type: date, required: true }
-      - { name: tags, label: テーマ（タグ）, type: string, list: true }
+      - name: tags
+        label: テーマ（これまでのテーマから選ぶ）
+        type: select
+        options:
+          multiple: true
+          values:
+            - 克己
+            - ビジネス
+            - 四書五経
+            - 組織行動論
+            - HRM
+            - 哲学
+            - 統計
+            - 判断
+      - { name: newTags, label: 新しいテーマ（候補にないものはここに書く。保存後、自動で上の候補に加わる）, type: string, list: true }
       - name: links
         label: 参考リンク
         type: object
@@ -70,9 +98,9 @@ content:
     path: src/content/shiten
     filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
     view:
-      fields: [title, summary, date]
+      fields: [ title, summary, date ]
       primary: title
-      sort: [date]
+      sort: [ date ]
       default:
         sort: date
         order: desc
@@ -82,7 +110,21 @@ content:
       - { name: summary, label: ひとことで言うと, type: text, required: true }
       - { name: origin, label: 出どころ（任意）, type: string }
       - { name: date, label: 日付, type: date, required: true }
-      - { name: tags, label: テーマ（タグ）, type: string, list: true }
+      - name: tags
+        label: テーマ（これまでのテーマから選ぶ）
+        type: select
+        options:
+          multiple: true
+          values:
+            - 克己
+            - ビジネス
+            - 四書五経
+            - 組織行動論
+            - HRM
+            - 哲学
+            - 統計
+            - 判断
+      - { name: newTags, label: 新しいテーマ（候補にないものはここに書く。保存後、自動で上の候補に加わる）, type: string, list: true }
       - name: links
         label: 参考リンク
         type: object
