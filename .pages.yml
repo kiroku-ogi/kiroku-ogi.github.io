@@ -27,14 +27,16 @@ content:
         options:
           multiple: true
           values:
-            - 克己
             - ビジネス
+            - 克己
             - 四書五経
             - 組織行動論
+            - 判断
             - HRM
+            - マーケティング
+            - 心理学
             - 哲学
             - 統計
-            - 判断
       - { name: newTags, label: 新しいテーマ（候補にないものはここに書く。保存後、自動で上の候補に加わる）, type: string, list: true }
       - name: links
         label: 参考リンク
@@ -72,14 +74,16 @@ content:
         options:
           multiple: true
           values:
-            - 克己
             - ビジネス
+            - 克己
             - 四書五経
             - 組織行動論
+            - 判断
             - HRM
+            - マーケティング
+            - 心理学
             - 哲学
             - 統計
-            - 判断
       - { name: newTags, label: 新しいテーマ（候補にないものはここに書く。保存後、自動で上の候補に加わる）, type: string, list: true }
       - name: links
         label: 参考リンク
@@ -116,14 +120,16 @@ content:
         options:
           multiple: true
           values:
-            - 克己
             - ビジネス
+            - 克己
             - 四書五経
             - 組織行動論
+            - 判断
             - HRM
+            - マーケティング
+            - 心理学
             - 哲学
             - 統計
-            - 判断
       - { name: newTags, label: 新しいテーマ（候補にないものはここに書く。保存後、自動で上の候補に加わる）, type: string, list: true }
       - name: links
         label: 参考リンク
